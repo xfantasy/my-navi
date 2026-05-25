@@ -1,0 +1,8 @@
+# 在此文件中配置你的高德 API Key
+# 复制此文件为 local.properties 并填入实际值
+# 注意: local.properties 不应提交到版本控制
+
+AMAP_API_KEY=your_amap_api_key_here
+
+# Android SDK 路径 (Android Studio 通常自动配置)
+# sdk.dir=/path/to/Android/sdk

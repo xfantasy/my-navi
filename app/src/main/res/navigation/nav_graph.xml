@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mapFragment">
+
+    <fragment
+        android:id="@+id/mapFragment"
+        android:name="com.xi.mynavi.ui.map.MapFragment"
+        android:label="地图">
+        <action
+            android:id="@+id/action_map_to_search"
+            app:destination="@id/searchFragment"
+            app:enterAnim="@anim/slide_up"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_down" />
+        <action
+            android:id="@+id/action_map_to_route"
+            app:destination="@id/routePlanFragment" />
+        <action
+            android:id="@+id/action_map_to_settings"
+            app:destination="@id/settingsFragment" />
+        <action
+            android:id="@+id/action_map_to_favorites"
+            app:destination="@id/favoritesFragment" />
+        <argument
+            android:name="target_point"
+            app:argType="com.xi.mynavi.domain.model.NaviPoint"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.xi.mynavi.ui.search.SearchFragment"
+        android:label="搜索">
+        <action
+            android:id="@+id/action_search_to_map"
+            app:destination="@id/mapFragment"
+            app:popUpTo="@id/mapFragment"
+            app:popUpToInclusive="true" />
+        <argument
+            android:name="auto_query"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/routePlanFragment"
+        android:name="com.xi.mynavi.ui.route.RoutePlanFragment"
+        android:label="路线规划">
+        <action
+            android:id="@+id/action_route_to_navi"
+            app:destination="@id/naviFragment" />
+        <argument
+            android:name="destination"
+            app:argType="com.xi.mynavi.domain.model.NaviPoint" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/naviFragment"
+        android:name="com.xi.mynavi.ui.navigation.NaviFragment"
+        android:label="导航">
+        <argument
+            android:name="route_id"
+            app:argType="integer" />
+        <argument
+            android:name="navi_mode"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.xi.mynavi.ui.settings.SettingsFragment"
+        android:label="设置" />
+
+    <fragment
+        android:id="@+id/favoritesFragment"
+        android:name="com.xi.mynavi.ui.favorites.FavoritesFragment"
+        android:label="收藏">
+        <action
+            android:id="@+id/action_favorites_to_map"
+            app:destination="@id/mapFragment"
+            app:popUpTo="@id/mapFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+</navigation>
